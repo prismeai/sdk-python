@@ -22,11 +22,15 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Typing :: Typed",
 ]
+# Floors exclude releases with known vulnerabilities. anyio's fixed release
+# (4.14.2) needs Python 3.10+, so Python 3.9 keeps the older floor.
 dependencies = [
     "httpx>=0.25.0",
-    "pydantic>=2.0.0",
+    "h11>=0.16.0",  # CVE-2025-43859, via httpx/httpcore
+    "pydantic>=2.4.0",  # CVE-2024-3772
     "typing-extensions>=4.7.0",
-    "anyio>=4.0.0",
+    "anyio>=4.14.2; python_version >= '3.10'",  # CVE-2026-63374, CVE-2026-64847
+    "anyio>=4.0.0; python_version < '3.10'",
 ]
 
 [project.urls]
